@@ -237,3 +237,51 @@ document.addEventListener("DOMContentLoaded", () => {
   initIndexPage();
   initFichaPage();
 });
+
+/* ---------------- Desplazamiento con flechas ↑ / ↓ ----------------
+   Equivale a la rueda del mouse: no cambia de sección ni activa botones.
+   Se ignora dentro de campos de texto, selectores y controles que usan
+   las flechas, con el buscador abierto y con teclas modificadoras. */
+(function () {
+  var TAP = 56;        // px por pulsación
+  var SPEED = 900;     // px/s al mantener la tecla
+  var dir = 0, raf = 0, last = 0;
+  var USA_FLECHAS = 'input, textarea, select, option, [contenteditable=""], [contenteditable="true"],' +
+    '[role="listbox"], [role="menu"], [role="menubar"], [role="slider"], [role="spinbutton"],' +
+    '[role="combobox"], [role="tablist"], [role="radiogroup"], [role="grid"], [role="tree"], [aria-modal="true"]';
+
+  function bloqueado(e) {
+    if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return true;
+    if (document.documentElement.classList.contains("search-open")) return true;
+    var t = e.target;
+    if (t && t.nodeType === 1 && (t.isContentEditable || t.closest(USA_FLECHAS))) return true;
+    return false;
+  }
+  function mover(px, instantaneo) {
+    try {
+      window.scrollBy({ top: px, left: 0, behavior: instantaneo ? "instant" : "auto" });
+    } catch (err) { window.scrollBy(0, px); }
+  }
+  function paso(t) {
+    if (!dir) { raf = 0; return; }
+    var dt = Math.min(t - last, 50);
+    last = t;
+    mover(dir * SPEED * dt / 1000, true);
+    raf = requestAnimationFrame(paso);
+  }
+  function parar() { dir = 0; }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    if (bloqueado(e)) return;
+    e.preventDefault();
+    var d = e.key === "ArrowDown" ? 1 : -1;
+    if (!e.repeat) { mover(d * TAP, false); return; }   // pulsación simple
+    dir = d;                                            // tecla mantenida: avance continuo
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(paso); }
+  });
+  document.addEventListener("keyup", function (e) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") parar();
+  });
+  window.addEventListener("blur", parar);
+})();

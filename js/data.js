@@ -37,18 +37,20 @@ const SITE_INFO = {
 /* Zonas */
 const CATEGORIES = [
   { id: "tanti", label: "Tanti" },
-  { id: "Córdoba", label: "Córdoba" },
+  { id: "Villa Santa Cruz del Lago", label: "Villa Santa Cruz del Lago" },
+  { id: "Cabalango", label: "Cabalango" },
   { id: "Alta Gracia", label: "Alta Gracia" },
   { id: "Estancia Vieja", label: "Estancia Vieja" },
-  { id: "Villa Santa Cruz del Lago", label: "Villa Santa Cruz del Lago" },
+  { id: "Córdoba", label: "Córdoba" },
   { id: "Buenos Aires", label: "Buenos Aires" }
 ];
 
 /* Tipos de alojamiento que acepta el buscador */
 const TIPOS = {
-  casa: "Alojamiento",
+  casa: "Alojamiento ideales para familias",
   departamento: "Departamento",
   cabana: "Cabaña",
+  chalet: "chalet",
   duplex: "duplex",
   complejo: "Complejo / Apart hotel"
 };
@@ -281,32 +283,6 @@ const ITEMS = [
     ]
   },
   {
-    id: "casa-colibri",
-    categoria: "tanti",
-    nombre: "Casa Colibrí",
-    tipo: "Alojamiento",
-    ubicacion: "Tanti Centro",
-    etiquetas: ["Habilitación municipal", "Hacemos videollamada"],
-    descripcionBreve: "Casa en Tanti Centro frente a la cascada, con cochera media sombra, amplio parque y 1 habitación.",
-    descripcionCompleta: "",
-    precio: null,
-    galeria: fotosAlojamiento("casa-colibri", 1),
-    datos: { tipo: "casa", capacidad: null, habitaciones: 1, banos: null, mascotas: null, visitas: false },
-    secciones: [
-      { titulo: "Ubicación", items: ["🏞️ Frente a la cascada"] },
-      { titulo: "Espacios y servicios", items: [
-        "🚗 Cochera media sombra",
-        "Chulengo",
-        "🌳 Amplio parque"
-      ]},
-      { titulo: "Capacidad y distribución", items: [
-        "🛏️ 1 habitación",
-        "📱 WiFi"
-      ]},
-      { titulo: "Restricciones", items: [NO_VISITAS] }
-    ]
-  },
-  {
     id: "kairos",
     categoria: "tanti",
     nombre: "Kairos",
@@ -331,38 +307,7 @@ const ITEMS = [
       ]},
       { titulo: "Restricciones", items: [NO_VISITAS, "🚫 No se permiten mascotas"] }
     ]
-  },
-  {
-    id: "tanti-sol",
-    categoria: "tanti",
-    nombre: "Tanti Sol",
-    tipo: "Alojamiento",
-    ubicacion: "Tanti",
-    etiquetas: ["Habilitación municipal", "Hacemos videollamada"],
-    descripcionBreve: "En Tanti, con pileta exclusiva con vista a las sierras, cochera techada, asador y amplio parque. 1 habitación para 4 personas.",
-    descripcionCompleta: "",
-    precio: null,
-    galeria: fotosAlojamiento("tanti-sol"),
-    datos: { tipo: null, capacidad: 4, habitaciones: 1, banos: null, mascotas: null, visitas: false },
-    secciones: [
-      { titulo: "Espacios y servicios", items: [
-        "🏊 Pileta exclusiva con vista a las sierras",
-        "🚗 Cochera techada",
-        "🥩 Asador",
-        "🌳 Amplio parque"
-      ]},
-      { titulo: "Capacidad y distribución", items: [
-        "🛏️ 1 habitación",
-        "👥 4 personas",
-        "❄️ Aire acondicionado",
-        "📺 Smart TV - TV x cable",
-        "📱 WiFi",
-        "🫖 Pava eléctrica",
-        "Horno eléctrico"
-      ]},
-      { titulo: "Restricciones", items: [NO_VISITAS] }
-    ]
-  },
+  }, 
   {
     id: "casa-vaser",
     categoria: "tanti",

@@ -787,9 +787,11 @@ body, .site-header, .category-nav, .contact-card, .site-footer, .card-image, .so
   font-size: clamp(1.05rem, 2.3vw, 1.3rem);
   line-height: 1.45;
   letter-spacing: 0.005em;
-  max-width: 34ch;
+  /* Mismo ancho que el título (imagen del logotipo), siempre sincronizado */
+  width: clamp(260px, 62vw, 540px);
+  max-width: 100%;
   color: rgba(var(--ink-rgb), 0.82);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 /* ---------- Galería con una sola foto ---------- */
