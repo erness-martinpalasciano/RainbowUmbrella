@@ -40,7 +40,6 @@ const CATEGORIES = [
   { id: "Villa Santa Cruz del Lago", label: "Villa Santa Cruz del Lago" },
   { id: "Cabalango", label: "Cabalango" },
   { id: "Alta Gracia", label: "Alta Gracia" },
-  { id: "Estancia Vieja", label: "Estancia Vieja" },
   { id: "Córdoba", label: "Córdoba" },
   { id: "Buenos Aires", label: "Buenos Aires" }
 ];
@@ -91,7 +90,7 @@ const ITEMS = [
   {
     id: "complejo-by-muni",
     categoria: "tanti",
-    nombre: "Complejo By Muni",
+    nombre: "Complejo By Muni - Edificio I",
     tipo: "PREMIUM Apart Hotel",
     ubicacion: "Tanti Centro",
     etiquetas: [],
@@ -109,6 +108,38 @@ const ITEMS = [
       ]},
       { titulo: "Unidades (4)", items: [
         "🛏️ 2 habitaciones",
+        "❄️ Aire acondicionado",
+        "📺 Smart TV",
+        "📱 WiFi",
+        "🫖 Pava eléctrica",
+        "🧺 Lavarropas",
+        "🌮 Microondas"
+      ]},
+      { titulo: "Características especiales", items: ["🐶 Pet Friendly"] },
+      { titulo: "Restricciones", items: [NO_VISITAS] }
+    ]
+  },
+   {
+    id: "complejo-by-muni",
+    categoria: "tanti",
+    nombre: "Complejo By Muni - Edificio II",
+    tipo: "PREMIUM Apart Hotel",
+    ubicacion: "Tanti Centro",
+    etiquetas: [],
+    descripcionBreve: "Apart hotel premium en Tanti Centro, edificio de dos plantas con rampas, piletas con vista a las sierras y 4 unidades equipadas.",
+    descripcionCompleta: "Este edificio cuenta con dos plantas (rampas).",
+    precio: null,
+    galeria: fotosAlojamiento("by-muni"),
+    datos: { tipo: "complejo", capacidad: null, habitaciones: 2, banos: null, mascotas: true, visitas: false },
+    secciones: [
+      { titulo: "Espacios comunes", items: [
+        "🏊 2 piletas con vista a las sierras",
+        "🧉 2 quinchos con 🥩 asadores",
+        "🌳 Amplio parque",
+        "🚗 Cochera techada"
+      ]},
+      { titulo: "Unidades (x)", items: [
+        "🛏️ Monoambientes",
         "❄️ Aire acondicionado",
         "📺 Smart TV",
         "📱 WiFi",
@@ -414,6 +445,38 @@ const ITEMS = [
       { titulo: "Restricciones", items: [NO_VISITAS] }
     ]
   },
+   {
+    id: "Kalista",
+    categoria: "tanti",
+    nombre: "Kalista",
+    tipo: "Alojamiento ideales para familias",
+    ubicacion: "Tanti Lomas",
+    etiquetas: [],
+    descripcionBreve: "cambiar descripcion.",
+    descripcionCompleta: "Este edificio cuenta con dos plantas (rampas).",
+    precio: null,
+    galeria: fotosAlojamiento("kalista"),
+    datos: { tipo: "casa", capacidad: null, habitaciones: 2, banos: null, mascotas: true, visitas: false },
+    secciones: [
+      { titulo: "Espacios comunes", items: [
+        "🏊 2 piletas con vista a las sierras",
+        "🧉 2 quinchos con 🥩 asadores",
+        "🌳 Amplio parque",
+        "🚗 Cochera techada"
+      ]},
+      { titulo: "Unidades (4)", items: [
+        "🛏️ 2 habitaciones",
+        "❄️ Aire acondicionado",
+        "📺 Smart TV",
+        "📱 WiFi",
+        "🫖 Pava eléctrica",
+        "🧺 Lavarropas",
+        "🌮 Microondas"
+      ]},
+      { titulo: "Características especiales", items: ["🐶 Pet Friendly"] },
+      { titulo: "Restricciones", items: [NO_VISITAS] }
+    ]
+  },
 
   /* ---------------------- ALTA GRACIA ---------------------- */
   {
@@ -475,37 +538,6 @@ const ITEMS = [
     ]
 
   }, 
-     /* ---------------------- ESTANCIA VIEJA ---------------------- */
-   { id: "las-torres",
-    categoria: "Estancia Vieja",
-    nombre: "Las Torres",
-    tipo: "Alojamiento",
-    ubicacion: "Estancia Vieja, Córdoba",
-    etiquetas: ["Vista panorámica"],
-    descripcionBreve: "En Estancia Vieja, a 200 mts del río, con quincho con asador y amplio parque. 3 habitaciones para 6 personas.",
-    descripcionCompleta: "",
-    precio: null,
-    galeria: fotosAlojamiento("las-torres"),
-    datos: { tipo: null, capacidad: 6, habitaciones: 3, banos: 2, mascotas: null, visitas: false },
-    secciones: [
-      { titulo: "Espacios comunes", items: [
-        "Desayuno seco",
-        "🌊 200 mts del río",
-        "🧉 Quincho con 🥩 asador",
-        "🌳 Amplio parque",
-        "🚗 Cochera techada para 2 autos"
-      ]},
-      { titulo: "Capacidad y distribución", items: [
-        "👥 Para 6 personas",
-        "🛏️ 3 habitaciones",
-        "🚿 2 baños",
-        "📱 WiFi",
-        "🫖 Pava eléctrica",
-        "🌮 Microondas"
-      ]},
-      { titulo: "Restricciones", items: [NO_VISITAS] }
-    ]
-  },
  /* ---------------------- VILLA SANTA CRUZ DEL LAGO ---------------------- */  {
     id: "el-patiecito-de-pecos",
     tipo: "Alojamiento",
