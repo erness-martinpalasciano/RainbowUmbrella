@@ -18,14 +18,14 @@ const GLOBO = {
   segundosEntre: 1,            // pausa entre una frase y la siguiente
 
   mensajes: [
-    "Gastronomía local",
-    "Circuitos turísticos",
+    "Donde comer",
+    "Que hacer",
     "Próximos eventos"
   ],
 
   preguntas: [
-    { texto: "Gastronomía local",    url: "https://www.tanti.gob.ar/tanti-turismo/restaurantes-tanti/" },
-    { texto: "Circuitos turísticos", url: "https://www.tanti.gob.ar/tanti-turismo/circuitos-turisticos-tanti-tours-actividades/" },
+    { texto: "Donde comer",    url: "https://www.tanti.gob.ar/tanti-turismo/restaurantes-tanti/" },
+    { texto: "Que hacer", url: "https://www.tanti.gob.ar/tanti-turismo/circuitos-turisticos-tanti-tours-actividades/" },
     { texto: "Próximos eventos",     url: "https://www.tanti.gob.ar/tanti-turismo/eventos/" }
   ]
 };

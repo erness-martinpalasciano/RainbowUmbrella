@@ -141,11 +141,24 @@ function showGalleryPending(galleryWrap) {
   galleryWrap.innerHTML = `<div class="gallery-pending">Fotos próximamente — todavía no se cargaron las fotografías de este alojamiento.</div>`;
 }
 
+/* ---------------- Carrusel de fotografías ----------------
+   Cada alojamiento arma su propio carrusel con SU lista de fotos
+   (item.galeria, ver data.js). Las fotos que no existan en la carpeta
+   se omiten solas; si no existe ninguna se muestra "Fotos próximamente". */
+const CARRUSELES = [];   // todos los carruseles de la página
+
+function probarImagen(src) {
+  return new Promise(resolve => {
+    const im = new Image();
+    im.onload = () => resolve(src);
+    im.onerror = () => resolve(null);
+    im.src = src;
+  });
+}
+
 function renderGallery(item) {
   const galleryWrap = document.getElementById("ficha-gallery");
-  const mainImg = document.getElementById("gallery-main-img");
-  const thumbsWrap = document.getElementById("gallery-thumbs");
-  if (!galleryWrap || !mainImg || !thumbsWrap) return;
+  if (!galleryWrap) return;
 
   const galeria = (item.galeria && item.galeria.length)
     ? item.galeria
@@ -153,22 +166,254 @@ function renderGallery(item) {
 
   if (galeria.length === 0) { showGalleryPending(galleryWrap); return; }
 
-  mainImg.onerror = () => showGalleryPending(galleryWrap);
-  mainImg.src = galeria[0];
-  mainImg.alt = item.nombre;
-
-  // Una sola foto: se muestra completa, sin miniaturas repetidas
-  if (galeria.length === 1) { galleryWrap.classList.add("is-single"); return; }
-
-  thumbsWrap.innerHTML = galeria.slice(0, 4).map(src =>
-    `<div><img src="${src}" alt="${item.nombre}" loading="lazy"></div>`
-  ).join("");
-
-  thumbsWrap.querySelectorAll("img").forEach(img => {
-    img.addEventListener("error", () => img.parentElement.remove());
-    img.addEventListener("click", () => { mainImg.src = img.src; });
+  galleryWrap.innerHTML = `<div class="gallery-stage"></div>`;   // reserva el espacio mientras cargan
+  Promise.all(galeria.map(probarImagen)).then(res => {
+    const fotos = res.filter(Boolean);
+    if (!fotos.length) { showGalleryPending(galleryWrap); return; }
+    buildCarousel(galleryWrap, fotos, item.nombre);
   });
 }
+
+function buildCarousel(wrap, fotos, nombre) {
+  const n = fotos.length, multi = n > 1;
+  const nom = String(nombre).replace(/"/g, "&quot;");
+  const flecha = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  wrap.classList.toggle("is-single", !multi);
+  wrap.innerHTML = `
+    <div class="gallery-stage" role="group" aria-roledescription="carrusel" aria-label="Fotografías de ${nom}">
+      <div class="gallery-track">
+        ${fotos.map((src, i) => `<div class="gallery-slide"><img src="${src}" alt="${nom} — foto ${i + 1} de ${n}" decoding="async" draggable="false"></div>`).join("")}
+      </div>
+      ${multi ? `
+        <button type="button" class="gallery-arrow gallery-arrow--prev" aria-label="Foto anterior">${flecha("M15 5l-7 7 7 7")}</button>
+        <button type="button" class="gallery-arrow gallery-arrow--next" aria-label="Foto siguiente">${flecha("M9 5l7 7-7 7")}</button>` : ""}
+    </div>
+    ${multi ? `<div class="gallery-thumbs">
+      ${fotos.map((src, i) => `<button type="button" class="gallery-thumb" aria-label="Ver foto ${i + 1} de ${n}"><img src="${src}" alt="" loading="lazy" draggable="false"></button>`).join("")}
+    </div>` : ""}`;
+
+  if (!multi) {   // una sola foto: también se puede ampliar
+    activarAmpliar(wrap.querySelector(".gallery-track"), () => ({ fotos, nombre, indice: 0, alCambiar() {} }));
+    return;
+  }
+
+  const track = wrap.querySelector(".gallery-track");
+  const prev = wrap.querySelector(".gallery-arrow--prev");
+  const next = wrap.querySelector(".gallery-arrow--next");
+  const strip = wrap.querySelector(".gallery-thumbs");
+  const thumbs = Array.from(wrap.querySelectorAll(".gallery-thumb"));
+  const reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  let idx = 0, objetivo = null, raf = 0, espera = 0;
+
+  function comportamiento(suave) { return suave !== false && !(reduce && reduce.matches) ? "smooth" : "auto"; }
+
+  function marcar(i) {
+    idx = i;
+    thumbs.forEach((t, k) => k === i ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"));
+    prev.setAttribute("aria-disabled", String(i === 0));
+    next.setAttribute("aria-disabled", String(i === n - 1));
+    // la miniatura activa siempre queda a la vista dentro de su fila (sin mover la página)
+    const r = thumbs[i].getBoundingClientRect(), sr = strip.getBoundingClientRect();
+    if (r.left < sr.left) strip.scrollBy({ left: r.left - sr.left - 8, behavior: comportamiento() });
+    else if (r.right > sr.right) strip.scrollBy({ left: r.right - sr.right + 8, behavior: comportamiento() });
+  }
+
+  function ir(i, suave) {
+    i = Math.max(0, Math.min(n - 1, i));
+    objetivo = i;
+    clearTimeout(espera);
+    espera = setTimeout(() => { objetivo = null; }, 700);
+    track.scrollTo({ left: i * track.clientWidth, behavior: comportamiento(suave) });
+    marcar(i);
+  }
+
+  // Deslizar con el dedo (o arrastrar la barra) también actualiza la miniatura activa
+  track.addEventListener("scroll", () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const w = track.clientWidth || 1;
+      if (objetivo !== null) {
+        if (Math.abs(track.scrollLeft - objetivo * w) < 2) objetivo = null;
+        return;
+      }
+      const i = Math.round(track.scrollLeft / w);
+      if (i !== idx) marcar(i);
+    });
+  });
+  track.addEventListener("touchstart", () => { objetivo = null; }, { passive: true });
+
+  prev.addEventListener("click", () => ir(idx - 1));
+  next.addEventListener("click", () => ir(idx + 1));
+  thumbs.forEach((t, k) => t.addEventListener("click", () => ir(k)));
+  window.addEventListener("resize", () => track.scrollTo({ left: idx * track.clientWidth, behavior: "auto" }));
+
+  activarAmpliar(track, () => ({ fotos, nombre, indice: idx, alCambiar: i => ir(i, false) }));
+
+  const api = { wrap, hover: false, mover: d => ir(idx + d) };
+  wrap.addEventListener("mouseenter", () => { api.hover = true; });
+  wrap.addEventListener("mouseleave", () => { api.hover = false; });
+  CARRUSELES.push(api);
+  marcar(0);
+}
+
+/* ---------------- Visor ampliado (lightbox) ----------------
+   Computadora: doble clic sobre la foto principal. Celular: un toque.
+   Queda sincronizado con el carrusel: lo que se ve en el visor es lo que
+   queda seleccionado en el carrusel al cerrarlo. */
+function activarAmpliar(el, datos) {
+  const tactil = () => !!(window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches);
+  el.addEventListener("click", () => { if (tactil()) abrirVisor(datos()); });
+  el.addEventListener("dblclick", () => { if (!tactil()) abrirVisor(datos()); });
+}
+
+let VISOR = null;
+
+function abrirVisor(opc) {
+  if (!VISOR) VISOR = construirVisor();
+  VISOR.abrir(opc);
+}
+
+function construirVisor() {
+  const icono = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const el = document.createElement("div");
+  el.className = "gallery-lightbox";
+  el.hidden = true;
+  el.setAttribute("role", "dialog");
+  el.setAttribute("aria-modal", "true");
+  el.innerHTML = `
+    <span class="lightbox-count" role="status" aria-live="polite"></span>
+    <button type="button" class="lightbox-close" aria-label="Cerrar visor">${icono("M6 6l12 12M18 6L6 18")}</button>
+    <button type="button" class="lightbox-arrow lightbox-arrow--prev" aria-label="Foto anterior">${icono("M15 5l-7 7 7 7")}</button>
+    <button type="button" class="lightbox-arrow lightbox-arrow--next" aria-label="Foto siguiente">${icono("M9 5l7 7-7 7")}</button>
+    <div class="lightbox-stage"><img alt="" draggable="false"></div>
+    <div class="lightbox-thumbs"></div>`;
+  document.body.appendChild(el);
+
+  const img = el.querySelector(".lightbox-stage img");
+  const count = el.querySelector(".lightbox-count");
+  const btnCerrar = el.querySelector(".lightbox-close");
+  const prev = el.querySelector(".lightbox-arrow--prev");
+  const next = el.querySelector(".lightbox-arrow--next");
+  const strip = el.querySelector(".lightbox-thumbs");
+  let fotos = [], nombre = "", i = 0, alCambiar = null, previo = null, thumbs = [];
+
+  function mostrar(k) {
+    const n = fotos.length;
+    i = Math.max(0, Math.min(n - 1, k));
+    const src = fotos[i];
+    if (img.getAttribute("src") !== src) {
+      img.classList.add("is-changing");
+      img.onload = img.onerror = () => img.classList.remove("is-changing");
+      img.src = src;
+    }
+    img.alt = `${nombre} — foto ${i + 1} de ${n}`;
+    count.textContent = `${i + 1} / ${n}`;
+    prev.setAttribute("aria-disabled", String(i === 0));
+    next.setAttribute("aria-disabled", String(i === n - 1));
+    thumbs.forEach((t, j) => j === i ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"));
+    if (thumbs[i]) {
+      const r = thumbs[i].getBoundingClientRect(), sr = strip.getBoundingClientRect();
+      if (r.left < sr.left) strip.scrollBy({ left: r.left - sr.left - 8 });
+      else if (r.right > sr.right) strip.scrollBy({ left: r.right - sr.right + 8 });
+    }
+    if (alCambiar) alCambiar(i);   // mantiene el carrusel sincronizado
+  }
+  function mover(d) { if (fotos.length > 1) mostrar(i + d); }
+
+  function abrir(opc) {
+    fotos = opc.fotos; nombre = opc.nombre; alCambiar = opc.alCambiar;
+    const multi = fotos.length > 1;
+    el.setAttribute("aria-label", `Fotografías de ${nombre}`);
+    el.classList.toggle("is-single", !multi);
+    strip.innerHTML = multi
+      ? fotos.map((src, j) => `<button type="button" class="lightbox-thumb" aria-label="Ver foto ${j + 1} de ${fotos.length}"><img src="${src}" alt="" draggable="false"></button>`).join("")
+      : "";
+    thumbs = Array.from(strip.querySelectorAll(".lightbox-thumb"));
+    thumbs.forEach((t, j) => t.addEventListener("click", () => mostrar(j)));
+    previo = document.activeElement;
+    el.hidden = false;
+    document.documentElement.classList.add("lightbox-open");
+    mostrar(opc.indice || 0);
+    btnCerrar.focus({ preventScroll: true });
+  }
+  function cerrar() {
+    if (el.hidden) return;
+    el.hidden = true;
+    document.documentElement.classList.remove("lightbox-open");
+    if (previo && previo.focus && document.contains(previo)) previo.focus({ preventScroll: true });
+  }
+
+  btnCerrar.addEventListener("click", cerrar);
+  prev.addEventListener("click", () => mover(-1));
+  next.addEventListener("click", () => mover(1));
+
+  // Clic fuera de la fotografía (fondo, márgenes) cierra; sobre la foto o los botones, no.
+  el.addEventListener("click", e => {
+    if (e.target.closest("button")) return;
+    if (e.target === img && img.naturalWidth) {
+      const r = img.getBoundingClientRect();
+      const esc = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
+      const w = img.naturalWidth * esc, h = img.naturalHeight * esc;
+      const l = r.left + (r.width - w) / 2, t = r.top + (r.height - h) / 2;
+      if (e.clientX >= l && e.clientX <= l + w && e.clientY >= t && e.clientY <= t + h) return;
+    }
+    cerrar();
+  });
+
+  // Deslizar con el dedo para pasar de foto
+  let x0 = null, y0 = null;
+  el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  el.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = y0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mover(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  // Teclado: Esc cierra, ← → cambian de foto, Tab queda dentro del visor
+  document.addEventListener("keydown", e => {
+    if (el.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); cerrar(); return; }
+    if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !(e.ctrlKey || e.altKey || e.metaKey || e.shiftKey)) {
+      e.preventDefault(); mover(e.key === "ArrowRight" ? 1 : -1); return;
+    }
+    if (e.key === "Tab") {
+      const f = Array.from(el.querySelectorAll("button")).filter(b => b.offsetParent !== null);
+      if (!f.length) return;
+      const a = f[0], z = f[f.length - 1];
+      if (!el.contains(document.activeElement)) { e.preventDefault(); a.focus(); }
+      else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+
+  return { abrir };
+}
+
+/* Flechas ← / → del teclado: cambian la foto SOLO de la galería con la que se está
+   interactuando (la que tiene el foco o, si no, la que tiene el puntero encima).
+   Se ignora en campos de texto, selectores, buscador abierto y con teclas modificadoras. */
+(function () {
+  var USA_FLECHAS = 'input, textarea, select, option, [contenteditable=""], [contenteditable="true"],' +
+    '[role="listbox"], [role="menu"], [role="menubar"], [role="slider"], [role="spinbutton"],' +
+    '[role="combobox"], [role="tablist"], [role="radiogroup"], [role="grid"], [role="tree"], [aria-modal="true"]';
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    if (document.documentElement.classList.contains("search-open")) return;
+    var t = e.target;
+    if (t && t.nodeType === 1 && (t.isContentEditable || t.closest(USA_FLECHAS))) return;
+    var foco = document.activeElement;
+    var c = CARRUSELES.find(function (x) { return x.wrap.contains(foco); }) ||
+            CARRUSELES.find(function (x) { return x.hover; });
+    if (!c) return;
+    e.preventDefault();
+    c.mover(e.key === "ArrowRight" ? 1 : -1);
+  });
+})();
 
 function renderSection(titulo, items) {
   if (!items || !items.length) return "";

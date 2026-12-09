@@ -75,11 +75,11 @@ const SERVICIOS = [
   { id: "futbol",      label: "Cancha de fútbol",      re: /futbol/,                    alias: ["cancha", "futbol"] }
 ];
 
-/* Fotos: public/images/alojamientos/<slug>/<slug>-01.jpg ... -0N.jpg
+/* Fotos: public/images/alojamientos/<slug>/<slug>-01.webp ... -0N.webp
    Si el archivo todavía no existe, el sitio muestra "Fotos próximamente". */
 const IMG_BASE = "public/images/alojamientos";
 function fotosAlojamiento(slug, cantidad) {
-  const n = cantidad || 4;
+  const n = cantidad || 100;
   return Array.from({ length: n }, (_, k) => `${IMG_BASE}/${slug}/${slug}-0${k + 1}.webp`);
 }
 
@@ -88,12 +88,12 @@ const NO_VISITAS = "🚫 No se admiten visitas";
 const ITEMS = [
   /* ------------------------- TANTI ------------------------- */
   {
-    id: "complejo-by-muni",
+    id: "complejo-by-muni-I",
     categoria: "tanti",
     nombre: "Complejo By Muni - Edificio I",
     tipo: "PREMIUM Apart Hotel",
     ubicacion: "Tanti Centro",
-    etiquetas: [],
+    etiquetas: ["Habilitación municipal"],
     descripcionBreve: "Apart hotel premium en Tanti Centro, edificio de dos plantas con rampas, piletas con vista a las sierras y 4 unidades equipadas.",
     descripcionCompleta: "Este edificio cuenta con dos plantas (rampas).",
     precio: null,
@@ -120,12 +120,12 @@ const ITEMS = [
     ]
   },
    {
-    id: "complejo-by-muni",
+    id: "complejo-by-muni-II",
     categoria: "tanti",
     nombre: "Complejo By Muni - Edificio II",
     tipo: "PREMIUM Apart Hotel",
     ubicacion: "Tanti Centro",
-    etiquetas: [],
+    etiquetas: ["Habilitación municipal"],
     descripcionBreve: "Apart hotel premium en Tanti Centro, edificio de dos plantas con rampas, piletas con vista a las sierras y 4 unidades equipadas.",
     descripcionCompleta: "Este edificio cuenta con dos plantas (rampas).",
     precio: null,
