@@ -129,7 +129,7 @@ const ITEMS = [
     descripcionBreve: "Apart hotel premium en Tanti Centro, edificio de dos plantas con rampas, piletas con vista a las sierras y 4 unidades equipadas.",
     descripcionCompleta: "Este edificio cuenta con dos plantas (rampas).",
     precio: null,
-    galeria: fotosAlojamiento("by-muni"),
+    galeria: fotosAlojamiento("by-muni-II"),
     datos: { tipo: "complejo", capacidad: null, habitaciones: 2, banos: null, mascotas: true, visitas: false },
     secciones: [
       { titulo: "Espacios comunes", items: [
@@ -138,7 +138,7 @@ const ITEMS = [
         "🌳 Amplio parque",
         "🚗 Cochera techada"
       ]},
-      { titulo: "Unidades (x)", items: [
+      { titulo: "Unidades (5)", items: [
         "🛏️ Monoambientes",
         "❄️ Aire acondicionado",
         "📺 Smart TV",
@@ -155,7 +155,7 @@ const ITEMS = [
     id: "casa-la-abu",
     categoria: "tanti",
     nombre: "Casa La Abu",
-    tipo: "Alojamiento",
+    tipo: "chalet",
     ubicacion: "Tanti Centro",
     etiquetas: ["Habilitación municipal", "Hacemos videollamada"],
     descripcionBreve: "Casa en Tanti Centro con pileta exclusiva, quincho, asador y amplio parque. 3 habitaciones para 8 personas.",
@@ -224,7 +224,7 @@ const ITEMS = [
     id: "las-margaritas",
     categoria: "tanti",
     nombre: "Las Margaritas",
-    tipo: "Alojamiento",
+    tipo: "Alojamiento ideales para familias",
     ubicacion: "Tanti",
     etiquetas: ["Habilitación municipal", "Hacemos videollamadas"],
     descripcionBreve: "2 unidades en Tanti con pileta, cancha de fútbol, quincho y amplio parque. Pet Friendly.",
@@ -364,16 +364,97 @@ const ITEMS = [
     ]
   },
   {
-    id: "casas-bruno",
+    id: "casas-bruno-I",
     categoria: "tanti",
-    nombre: "Casas Bruno",
-    tipo: "Alojamiento",
+    nombre: "Casas Bruno I",
+    tipo: "Alojamiento ideales para familias",
     ubicacion: "Tanti Centro",
     etiquetas: ["Habilitación municipal", "Hacemos videollamada"],
     descripcionBreve: "Casa en Tanti Centro con pileta exclusiva, cochera techada y asador. 3 habitaciones para 7 personas.",
     descripcionCompleta: "",
     precio: null,
     galeria: fotosAlojamiento("casas-bruno", 1),
+    datos: { tipo: "casa", capacidad: 4, habitaciones: 2, banos: null, mascotas: null, visitas: false },
+    secciones: [
+      { titulo: "Espacios y servicios", items: [
+        "🏊 Pileta exclusiva",
+        "🚗 Cochera techada",
+        "🥩 Asador"
+      ]},
+      { titulo: "Capacidad y distribución", items: [
+        "🛏️ 2 habitaciones",
+        "👥 4 personas",
+        "📺 TV x cable",
+        "📱 WiFi"
+      ]},
+      { titulo: "Restricciones", items: [NO_VISITAS] }
+    ]
+  },
+  {
+    id: "casas-bruno-II",
+    categoria: "tanti",
+    nombre: "Casas Bruno II",
+    tipo: "Alojamiento ideales para familias",
+    ubicacion: "Tanti Centro",
+    etiquetas: ["Habilitación municipal", "Hacemos videollamada"],
+    descripcionBreve: "Casa en Tanti Centro con pileta exclusiva, cochera techada y asador. 3 habitaciones para 7 personas.",
+    descripcionCompleta: "",
+    precio: null,
+    galeria: fotosAlojamiento("casas-bruno", 1),
+    datos: { tipo: "casa", capacidad: 3, habitaciones: 1, banos: null, mascotas: null, visitas: false },
+    secciones: [
+      { titulo: "Espacios y servicios", items: [
+        "🏊 Pileta exclusiva",
+        "🚗 Cochera techada",
+        "🥩 Asador"
+      ]},
+      { titulo: "Capacidad y distribución", items: [
+        
+        "👥 3 personas",
+        "📺 TV x cable",
+        "📱 WiFi"
+      ]},
+      { titulo: "Restricciones", items: [NO_VISITAS] }
+    ]
+  },
+  {
+    id: "casas-bruno-III",
+    categoria: "tanti",
+    nombre: "Casas Bruno III",
+    tipo: "Alojamiento ideales para familias",
+    ubicacion: "Tanti Centro",
+    etiquetas: ["Habilitación municipal", "Hacemos videollamada"],
+    descripcionBreve: "Casa en Tanti Centro con pileta exclusiva, cochera techada y asador. 3 habitaciones para 7 personas.",
+    descripcionCompleta: "",
+    precio: null,
+    galeria: fotosAlojamiento("casas-bruno", 1),
+    datos: { tipo: "casa", capacidad: 6, habitaciones: 3, banos: null, mascotas: null, visitas: false },
+    secciones: [
+      { titulo: "Espacios y servicios", items: [
+        "🏊 Pileta exclusiva",
+        "🚗 Cochera techada",
+        "🥩 Asador"
+      ]},
+      { titulo: "Capacidad y distribución", items: [
+        "🛏️ 3 habitaciones",
+        "👥 7 personas",
+        "📺 TV x cable",
+        "📱 WiFi"
+      ]},
+      { titulo: "Restricciones", items: [NO_VISITAS] }
+    ]
+  },
+  {
+    id: "casas-bruno-pileta",
+    categoria: "tanti",
+    nombre: "Casas Bruno Pileta",
+    tipo: "Alojamiento",
+    ubicacion: "Tanti Centro",
+    etiquetas: ["Habilitación municipal", "Hacemos videollamada"],
+    descripcionBreve: "Casa en Tanti Centro con pileta exclusiva, cochera techada y asador. 3 habitaciones para 7 personas.",
+    descripcionCompleta: "",
+    precio: null,
+    galeria: fotosAlojamiento("casas-bruno-pieta", 1),
     datos: { tipo: "casa", capacidad: 7, habitaciones: 3, banos: 2, mascotas: null, visitas: false },
     secciones: [
       { titulo: "Espacios y servicios", items: [
@@ -395,7 +476,7 @@ const ITEMS = [
     id: "casa-sofia",
     categoria: "tanti",
     nombre: "Casa Sofía",
-    tipo: "Alojamiento",
+    tipo: "Alojamiento ideales para familias",
     ubicacion: "Tanti Centro",
     etiquetas: [],
     descripcionBreve: "Casa en Tanti Centro con pileta compartida y cochera techada. 1 habitación para 3 personas.",
@@ -483,6 +564,7 @@ const ITEMS = [
     id: "housing-touring",
     categoria: "Alta Gracia",
     nombre: "Housing Touring",
+    tipo: "Alojamiento ideales para familias",
     ubicacion: "Alta Gracia",
     etiquetas: ["Hacemos videollamada"],
     descripcionBreve: "En Alta Gracia, con pileta exclusiva, quincho y asador. 2 habitaciones para 4 personas.",
@@ -540,7 +622,7 @@ const ITEMS = [
   }, 
  /* ---------------------- VILLA SANTA CRUZ DEL LAGO ---------------------- */  {
     id: "el-patiecito-de-pecos",
-    tipo: "Alojamiento",
+    tipo: "Alojamiento ideales para familias",
     categoria: "Villa Santa Cruz del Lago",
     nombre: "El Patiecito de Pecos",
     ubicacion: "Villa Santa Cruz del Lago",
