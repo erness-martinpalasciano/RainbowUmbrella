@@ -49,7 +49,7 @@ const TIPOS = {
   casa: "Alojamiento ideales para familias",
   departamento: "Departamento",
   cabana: "Cabaña",
-  chalet: "chalet",
+  chalet: "Chalet",
   duplex: "duplex",
   complejo: "Complejo / Apart hotel"
 };
@@ -448,7 +448,7 @@ const ITEMS = [
     id: "casas-bruno-pileta",
     categoria: "tanti",
     nombre: "Casas Bruno Pileta",
-    tipo: "Alojamiento",
+    tipo: "Alojamiento ideales para familias",
     ubicacion: "Tanti Centro",
     etiquetas: ["Habilitación municipal", "Hacemos videollamada"],
     descripcionBreve: "Casa en Tanti Centro con pileta exclusiva, cochera techada y asador. 3 habitaciones para 7 personas.",
