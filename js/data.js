@@ -155,7 +155,7 @@ const ITEMS = [
     id: "casa-la-abu",
     categoria: "tanti",
     nombre: "Casa La Abu",
-    tipo: "chalet",
+    tipo: "Chalet",
     ubicacion: "Tanti Centro",
     etiquetas: ["Habilitación municipal", "Hacemos videollamada"],
     descripcionBreve: "Casa en Tanti Centro con pileta exclusiva, quincho, asador y amplio parque. 3 habitaciones para 8 personas.",
@@ -289,13 +289,13 @@ const ITEMS = [
     id: "villa-trinidad",
     categoria: "tanti",
     nombre: "Villa Trinidad",
-    tipo: "Alojamiento",
+    tipo: "Alojamiento ideales para familias",
     ubicacion: "Tanti",
     etiquetas: [],
     descripcionBreve: "3 unidades en Tanti con pileta con vista a las sierras y amplio parque. Pet Friendly.",
     descripcionCompleta: "",
     precio: null,
-    galeria: fotosAlojamiento("villa-trinidad", 1),
+    galeria: fotosAlojamiento("villa-trinidad"),
     datos: { tipo: null, capacidad: null, habitaciones: 2, banos: null, mascotas: true, visitas: false },
     secciones: [
       { titulo: "Espacios comunes", items: [
@@ -343,13 +343,13 @@ const ITEMS = [
     id: "casa-vaser",
     categoria: "tanti",
     nombre: "Casa Vaser",
-    tipo: "Alojamiento",
+    tipo: "Alojamiento ideales para familias",
     ubicacion: "Tanti Centro",
     etiquetas: ["Habilitación municipal", "Hacemos videollamadas"],
     descripcionBreve: "Casa en Tanti Centro calefaccionada, con asador. 2 habitaciones para 4 personas.",
     descripcionCompleta: "",
     precio: null,
-    galeria: fotosAlojamiento("casa-vaser", 1),
+    galeria: fotosAlojamiento("casa-vaser"),
     datos: { tipo: "casa", capacidad: 4, habitaciones: 2, banos: null, mascotas: null, visitas: false },
     secciones: [
       { titulo: "Capacidad y distribución", items: [
@@ -373,7 +373,7 @@ const ITEMS = [
     descripcionBreve: "Casa en Tanti Centro con pileta exclusiva, cochera techada y asador. 3 habitaciones para 7 personas.",
     descripcionCompleta: "",
     precio: null,
-    galeria: fotosAlojamiento("casas-bruno", 1),
+    galeria: fotosAlojamiento("casas-bruno"),
     datos: { tipo: "casa", capacidad: 4, habitaciones: 2, banos: null, mascotas: null, visitas: false },
     secciones: [
       { titulo: "Espacios y servicios", items: [
@@ -400,7 +400,7 @@ const ITEMS = [
     descripcionBreve: "Casa en Tanti Centro con pileta exclusiva, cochera techada y asador. 3 habitaciones para 7 personas.",
     descripcionCompleta: "",
     precio: null,
-    galeria: fotosAlojamiento("casas-bruno", 1),
+    galeria: fotosAlojamiento("casas-bruno"),
     datos: { tipo: "casa", capacidad: 3, habitaciones: 1, banos: null, mascotas: null, visitas: false },
     secciones: [
       { titulo: "Espacios y servicios", items: [
@@ -427,7 +427,7 @@ const ITEMS = [
     descripcionBreve: "Casa en Tanti Centro con pileta exclusiva, cochera techada y asador. 3 habitaciones para 7 personas.",
     descripcionCompleta: "",
     precio: null,
-    galeria: fotosAlojamiento("casas-bruno", 1),
+    galeria: fotosAlojamiento("casas-bruno"),
     datos: { tipo: "casa", capacidad: 6, habitaciones: 3, banos: null, mascotas: null, visitas: false },
     secciones: [
       { titulo: "Espacios y servicios", items: [
@@ -454,7 +454,7 @@ const ITEMS = [
     descripcionBreve: "Casa en Tanti Centro con pileta exclusiva, cochera techada y asador. 3 habitaciones para 7 personas.",
     descripcionCompleta: "",
     precio: null,
-    galeria: fotosAlojamiento("casas-bruno-pieta", 1),
+    galeria: fotosAlojamiento("casas-bruno-pileta"),
     datos: { tipo: "casa", capacidad: 7, habitaciones: 3, banos: 2, mascotas: null, visitas: false },
     secciones: [
       { titulo: "Espacios y servicios", items: [
@@ -600,8 +600,8 @@ const ITEMS = [
     descripcionBreve: "Departamento en calle Corrientes, Córdoba Centro.",
     descripcionCompleta: "Este edificio cuenta con dos plantas (rampas).",
     precio: null,
-    galeria: fotosAlojamiento("by-muni"),
-    datos: { tipo: "complejo", capacidad: null, habitaciones: 2, banos: null, mascotas: true, visitas: false },
+    galeria: fotosAlojamiento("departamento-vilaut"),
+    datos: { tipo: "departamento", capacidad: null, habitaciones: 2, banos: null, mascotas: true, visitas: false },
     secciones: [
       { titulo: "Espacios comunes", items: [
         "🏊 pileta",
