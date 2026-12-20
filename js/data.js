@@ -621,16 +621,16 @@ const ITEMS = [
 
   }, 
  /* ---------------------- VILLA SANTA CRUZ DEL LAGO ---------------------- */  {
-    id: "el-patiecito-de-pecos",
+    id: "el-patiecito-de-pekos",
     tipo: "Alojamiento ideales para familias",
     categoria: "Villa Santa Cruz del Lago",
-    nombre: "El Patiecito de Pecos",
+    nombre: "El Patiecito de Pekos",
     ubicacion: "Villa Santa Cruz del Lago",
     etiquetas: ["Vista panorámica"],
     descripcionBreve: "En Villa Santa Cruz del Lago, primer piso por escalera, con pileta exclusiva y quincho con asador. 2 habitaciones para 5 personas. Pet Friendly.",
     descripcionCompleta: "",
     precio: null,
-    galeria: fotosAlojamiento("el-patiecito-de-pecos"),
+    galeria: fotosAlojamiento("patiecito-pekos"),
     datos: { tipo: null, capacidad: 5, habitaciones: 2, banos: null, mascotas: true, visitas: false },
     secciones: [
       { titulo: "Espacios y servicios", items: [
