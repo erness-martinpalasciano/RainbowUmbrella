@@ -221,17 +221,17 @@ const ITEMS = [
     ]
   },
   {
-    id: "las-margaritas",
+    id: "las-margaritas I",
     categoria: "tanti",
-    nombre: "Las Margaritas",
+    nombre: "Las Margaritas I",
     tipo: "Alojamiento ideales para familias",
     ubicacion: "Tanti",
     etiquetas: ["Habilitación municipal", "Hacemos videollamadas"],
     descripcionBreve: "2 unidades en Tanti con pileta, cancha de fútbol, quincho y amplio parque. Pet Friendly.",
     descripcionCompleta: "",
     precio: null,
-    galeria: fotosAlojamiento("las-margaritas"),
-    datos: { tipo: null, capacidad: 11, habitaciones: 2, banos: null, mascotas: true, visitas: false },
+    galeria: fotosAlojamiento("las-margaritas-I"),
+    datos: { tipo: null, capacidad: 10, habitaciones: 2, banos: null, mascotas: true, visitas: false },
     secciones: [
       { titulo: "Espacios comunes", items: [
         "🏊 Pileta",
@@ -239,9 +239,42 @@ const ITEMS = [
         "🧉 Quincho",
         "🌳 Amplio parque"
       ]},
-      { titulo: "Unidades (2) — cada una cuenta con", items: [
+      { titulo: "Unidades (2) — esta cuenta con", items: [
         "🛏️ 2 habitaciones",
-        "👥 11 personas",
+        "👥 10 personas",
+        "📺 TV x cable",
+        "📱 WiFi",
+        "🫖 Pava eléctrica",
+        "🌮 Microondas",
+        "🥩 Asador",
+        "🚗 Cochera techada",
+        "🐶 Pet Friendly"
+      ]},
+      { titulo: "Restricciones", items: [NO_VISITAS] }
+    ]
+  },
+  {
+    id: "las-margaritas II",
+    categoria: "tanti",
+    nombre: "Las Margaritas II",
+    tipo: "Alojamiento ideales para familias",
+    ubicacion: "Tanti",
+    etiquetas: ["Habilitación municipal", "Hacemos videollamadas"],
+    descripcionBreve: "2 unidades en Tanti con pileta, cancha de fútbol, quincho y amplio parque. Pet Friendly.",
+    descripcionCompleta: "",
+    precio: null,
+    galeria: fotosAlojamiento("las-margaritas-II"),
+    datos: { tipo: null, capacidad: 6, habitaciones: 2, banos: null, mascotas: true, visitas: false },
+    secciones: [
+      { titulo: "Espacios comunes", items: [
+        "🏊 Pileta",
+        "⚽ Cancha de fútbol",
+        "🧉 Quincho",
+        "🌳 Amplio parque"
+      ]},
+      { titulo: "Unidades (2) — esta cuenta con", items: [
+        "🛏️ 2 habitaciones",
+        "👥 6 personas",
         "📺 TV x cable",
         "📱 WiFi",
         "🫖 Pava eléctrica",
