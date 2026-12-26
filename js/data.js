@@ -638,7 +638,7 @@ const ITEMS = [
     descripcionBreve: "Monoambiente en Tanti con aire acondicionado, parque y cochera techada. Para 2 personas.",
     descripcionCompleta: "",
     precio: null,
-    galeria: fotosAlojamiento("el-rincon-de-aurora"),
+    galeria: fotosAlojamiento("rincon-aurora"),
     datos: { tipo: null, capacidad: 2, habitaciones: null, banos: null, mascotas: null, visitas: false },
     secciones: [
       { titulo: "Espacios y servicios", items: [
@@ -776,7 +776,7 @@ const ITEMS = [
     descripcionBreve: "Casa con vista panorámica en la Comuna de Cabalango, con cochera techada y asador. 1 habitación para 4 personas.",
     descripcionCompleta: "",
     precio: null,
-    galeria: fotosAlojamiento("el-rincon-cabalango"),
+    galeria: fotosAlojamiento("rincon-cabalango"),
     datos: { tipo: "casa", capacidad: 4, habitaciones: 1, banos: null, mascotas: null, visitas: false },
     secciones: [
       { titulo: "Espacios y servicios", items: [
