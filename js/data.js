@@ -592,6 +592,206 @@ const ITEMS = [
     ]
   },
 
+  {
+    id: "la-isabelita",
+    categoria: "tanti",
+    nombre: "La Isabelita",
+    tipo: "Alojamiento ideales para familias",
+    ubicacion: "Barrio semicerrado Las Chacras, Tanti",
+    etiquetas: ["Hacemos videollamada"],
+    descripcionBreve: "En el barrio semicerrado Las Chacras, a 300 metros del río, con pileta exclusiva con cascadita y solarium húmedo. 2 habitaciones para 8 personas.",
+    descripcionCompleta: "",
+    precio: null,
+    galeria: fotosAlojamiento("la-isabelita"),
+    datos: { tipo: null, capacidad: 8, habitaciones: 2, banos: null, mascotas: null, visitas: false },
+    secciones: [
+      { titulo: "Ubicación", items: [
+        "Barrio semicerrado Las Chacras",
+        "🏞️ A 300 metros del río"
+      ]},
+      { titulo: "Espacios y servicios", items: [
+        "🏊 Pileta exclusiva con cascadita y solarium húmedo",
+        "🌄 Terraza con vista panorámica",
+        "🚗 Cochera semitechada / techada (deck)",
+        "🥩 Asador y horno de barro",
+        "🧉 Quincho / galería",
+        "🌳 Parque"
+      ]},
+      { titulo: "Capacidad y distribución", items: [
+        "🛏️ 2 habitaciones",
+        "👥 8 personas",
+        "📺 Smart TV - Flow",
+        "📱 WiFi",
+        "🫖 Pava eléctrica",
+        "🌮 Microondas"
+      ]},
+      { titulo: "Restricciones", items: [NO_VISITAS] }
+    ]
+  },
+  {
+    id: "el-rincon-de-aurora",
+    categoria: "tanti",
+    nombre: "El Rincón de Aurora",
+    tipo: "Monoambiente",
+    ubicacion: "Tanti",
+    etiquetas: ["Hacemos videollamada"],
+    descripcionBreve: "Monoambiente en Tanti con aire acondicionado, parque y cochera techada. Para 2 personas.",
+    descripcionCompleta: "",
+    precio: null,
+    galeria: fotosAlojamiento("el-rincon-de-aurora"),
+    datos: { tipo: null, capacidad: 2, habitaciones: null, banos: null, mascotas: null, visitas: false },
+    secciones: [
+      { titulo: "Espacios y servicios", items: [
+        "🌳 Parque",
+        "🚗 Cochera techada"
+      ]},
+      { titulo: "Capacidad y distribución", items: [
+        "🛏️ Monoambiente",
+        "👥 2 personas",
+        "❄️ Aire acondicionado",
+        "📱 WiFi",
+        "🧺 Lavarropas"
+      ]},
+      { titulo: "Restricciones", items: [NO_VISITAS] }
+    ]
+  },
+  {
+    id: "la-fiore",
+    categoria: "tanti",
+    nombre: "La Fiore",
+    tipo: "Monoambiente",
+    ubicacion: "Barrio semicerrado Las Chacras, Tanti",
+    etiquetas: ["Habilitación municipal", "Hacemos videollamada"],
+    descripcionBreve: "Monoambiente en el barrio semicerrado Las Chacras, a 300 metros del río, con pileta compartida y asador. Para 4 personas.",
+    descripcionCompleta: "",
+    precio: null,
+    galeria: fotosAlojamiento("la-fiore"),
+    datos: { tipo: null, capacidad: 4, habitaciones: null, banos: null, mascotas: null, visitas: false },
+    secciones: [
+      { titulo: "Ubicación", items: [
+        "Barrio semicerrado Las Chacras",
+        "🏞️ A 300 metros del río"
+      ]},
+      { titulo: "Espacios y servicios", items: [
+        "🏊 Pileta compartida",
+        "🥩 Asador"
+      ]},
+      { titulo: "Capacidad y distribución", items: [
+        "🛏️ Monoambiente",
+        "👥 4 personas",
+        "🔥 Calefaccionada",
+        "📱 WiFi",
+        "📺 TV x cable"
+      ]},
+      { titulo: "Restricciones", items: [NO_VISITAS] }
+    ]
+  },
+  {
+    id: "la-sole-pa",
+    categoria: "tanti",
+    nombre: "La Sole P.A.",
+    tipo: "Alojamiento ideales para familias",
+    ubicacion: "Barrio semicerrado Las Chacras, Tanti",
+    etiquetas: ["Hacemos videollamada"],
+    descripcionBreve: "Planta alta de La Sole, en el barrio semicerrado Las Chacras, a 300 metros del río, con pileta exclusiva y vista panorámica. 1 habitación.",
+    descripcionCompleta: "",
+    precio: null,
+    galeria: fotosAlojamiento("la-sole-pa"),
+    datos: { tipo: null, capacidad: null, habitaciones: 1, banos: null, mascotas: null, visitas: false },
+    secciones: [
+      { titulo: "Ubicación", items: [
+        "Barrio semicerrado Las Chacras",
+        "🏞️ A 300 metros del río"
+      ]},
+      { titulo: "Espacios y servicios", items: [
+        "🌄 Vista panorámica",
+        "🏊 Pileta exclusiva",
+        "🚗 Cochera techada",
+        "🥩 Asador",
+        "🔥 Fogonero",
+        "🌳 Parque"
+      ]},
+      { titulo: "Capacidad y distribución", items: [
+        "👥 12 personas",
+        "🏠 2 plantas"
+      ]},
+      { titulo: "Planta alta", items: [
+        "🛏️ 1 habitación",
+        "📺 Led 40' Chromecast - Flow",
+        "📱 WiFi",
+        "🫖 Pava eléctrica",
+        "🌮 Microondas"
+      ]},
+      { titulo: "Restricciones", items: [NO_VISITAS] }
+    ]
+  },
+  {
+    id: "la-sole-pb",
+    categoria: "tanti",
+    nombre: "La Sole P.B.",
+    tipo: "Alojamiento ideales para familias",
+    ubicacion: "Barrio semicerrado Las Chacras, Tanti",
+    etiquetas: ["Hacemos videollamada"],
+    descripcionBreve: "Planta baja de La Sole, en el barrio semicerrado Las Chacras, a 300 metros del río, con pileta exclusiva y vista panorámica. 2 habitaciones.",
+    descripcionCompleta: "",
+    precio: null,
+    galeria: fotosAlojamiento("la-sole-pb"),
+    datos: { tipo: null, capacidad: null, habitaciones: 2, banos: null, mascotas: null, visitas: null },
+    secciones: [
+      { titulo: "Ubicación", items: [
+        "Barrio semicerrado Las Chacras",
+        "🏞️ A 300 metros del río"
+      ]},
+      { titulo: "Espacios y servicios", items: [
+        "🌄 Vista panorámica",
+        "🏊 Pileta exclusiva",
+        "🚗 Cochera techada",
+        "🥩 Asador",
+        "🔥 Fogonero",
+        "🌳 Parque"
+      ]},
+      { titulo: "Capacidad y distribución", items: [
+        "👥 12 personas",
+        "🏠 2 plantas"
+      ]},
+      { titulo: "Planta baja", items: [
+        "🛏️ 2 habitaciones",
+        "📺 Smart TV 43' - Flow",
+        "📱 WiFi",
+        "🍳 Cocina semi industrial",
+        "🫖 Pava eléctrica",
+        "🌮 Microondas"
+      ]}
+    ]
+  },
+
+  /* ------------------------ CABALANGO ------------------------ */
+  {
+    id: "el-rincon-cabalango",
+    categoria: "Cabalango",
+    nombre: "El Rincón",
+    tipo: "Alojamiento ideales para familias",
+    ubicacion: "Comuna de Cabalango",
+    etiquetas: ["Vista panorámica", "Hacemos videollamada"],
+    descripcionBreve: "Casa con vista panorámica en la Comuna de Cabalango, con cochera techada y asador. 1 habitación para 4 personas.",
+    descripcionCompleta: "",
+    precio: null,
+    galeria: fotosAlojamiento("el-rincon-cabalango"),
+    datos: { tipo: "casa", capacidad: 4, habitaciones: 1, banos: null, mascotas: null, visitas: false },
+    secciones: [
+      { titulo: "Espacios y servicios", items: [
+        "🚗 Cochera techada",
+        "🥩 Asador"
+      ]},
+      { titulo: "Capacidad y distribución", items: [
+        "🛏️ 1 habitación",
+        "👥 4 personas",
+        "📱 WiFi"
+      ]},
+      { titulo: "Restricciones", items: [NO_VISITAS] }
+    ]
+  },
+
   /* ---------------------- ALTA GRACIA ---------------------- */
   {
     id: "housing-touring",
